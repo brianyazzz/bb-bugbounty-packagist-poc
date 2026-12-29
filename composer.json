@@ -1,0 +1,11 @@
+{
+    "name": "bb-bugbounty-packagist-poc/poc-package",
+    "description": "PoC package for Private Packagist bug bounty research (no code, no autoload)",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.0"
+    },
+    "minimum-stability": "dev",
+    "version": "1.0.0"
+}
