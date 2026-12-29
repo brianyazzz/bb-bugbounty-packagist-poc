@@ -37,7 +37,7 @@ jobs:
               cn = os.urandom(20).hex()
               params = {"timestamp": ts, "cnonce": cn, "key": key, "version": "2", "query": ""}
               if raw is not None:
-                  params["body"] = raw.decode("latin-1")
+                  params["body"] = raw
               elif body is not None:
                   params["body"] = json.dumps(body)
               items = sorted(params.items(), key=lambda kv: kv[0])
@@ -94,7 +94,7 @@ jobs:
           print("scope DELETE paket konfigurasi:", s, red(b)[:200])
           s, b = call("https://packagist.com/api/packages/bb-bugbounty-packagist-poc%2Fpoc-pub/", "PUT", {"defaultSubrepositoryAccess": "no-access"})
           print("scope PUT paket konfigurasi:", s, red(b)[:200])
-          s, b = call("https://packagist.com/api/packages/", "POST", {"repoType": "artifact", "artifactIds": [aid or 0]})
+          s, b = call("https://packagist.com/api/packages/", "POST", {"repoType": "artifact", "artifactIds": [aid or 0]}) if aid else (0, "skip")
           print("scope POST /api/packages/ (buat paket baru):", s, red(b)[:200])
           s, b = call("https://packagist.com/api/suborganizations/", "GET")
           print("scope GET /api/suborganizations/:", s, red(b)[:200])
